@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b13">
 <title>Gökmen Keser | JG Studio Apps & Games</title>
-<meta name="description" content="Discover independently developed mobile games and apps by Gökmen Keser: Pocket Farm, Drone Rush, Drive Ride, Equal Cut and My Little Wardrobe.">
+<meta name="description" content="Discover independent iOS and Android apps and games by Gökmen Keser, including 4D Capture Studio, Pocket Farm, Drone Rush, Drive Ride, Equal Cut and My Little Wardrobe.">
 <meta name="author" content="Gökmen Keser">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.jgstudioapps.com/">
@@ -1057,6 +1057,26 @@ const apps=[
  support:'https://gokmenkeser.github.io/MylittleWardrobe/support/',
  privacy:'https://gokmenkeser.github.io/MylittleWardrobe/privacy/',
  glow:'#d16baf60'
+},
+{
+ key:'4dcapture',
+ nameEn:'4D Capture Studio',
+ nameTr:'4D Capture Studio',
+ tags:['iOS','LiDAR','4D'],
+ en:'Explore motion in a rotatable Time Cube, shoot with manual camera controls and give photos a film look.',
+ tr:'Hareketi döndürülebilir Zaman Küpü’nde incele, manuel kamera kontrolleriyle çek ve fotoğraflarına film dokusu kat.',
+ features:{
+  en:['LiDAR motion capture and a frame-by-frame Time Cube','Manual photo and video controls, with film looks','On-device projects and MP4 exports'],
+  tr:['LiDAR ile hareket çekimi ve kare kare incelenebilir Zaman Küpü','Manuel fotoğraf ve video kontrolleri, film filtreleri','Cihazda saklanan projeler ve MP4 çıktısı']
+ },
+ icon:'https://jgstudioapps.com/4DCapture/icon.webp',
+ screenshot:'https://jgstudioapps.com/4DCapture/preview.webp',
+ platforms:['ios'],
+ ios:'',
+ support:'https://jgstudioapps.com/4DCapture/',
+ privacy:'https://jgstudioapps.com/4DCapture/privacy.html',
+ localizedHelp:true,
+ glow:'#49b59360'
 }
 ];
 
@@ -1090,9 +1110,9 @@ function renderApps(){
   <article class="app-card" id="${app.key}" style="--glow:${app.glow}">
    <div class="card-visual">
     <div class="mini-phone">
-     <img src="assets/${app.key}-${lang}.webp"
-      alt="${name} screenshot" loading="lazy"
-      onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/${app.key}-en.webp'}">
+     <img src="${app.screenshot || `assets/${app.key}-${lang}.webp`}"
+      alt="${name} ${lang==='tr'?'ekran görüntüsü':'screenshot'}" loading="lazy"
+      ${app.screenshot?'':`onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/${app.key}-en.webp'}"`}>
     </div>
    </div>
    <div class="card-body">
@@ -1102,7 +1122,7 @@ function renderApps(){
     </div>
     <p class="app-description">${app[lang]}</p>
     <div class="tags">${app.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-    <div class="store-links">${storeLink(app,'ios')}${storeLink(app,'android')}</div>
+    <div class="store-links">${(app.platforms || ['ios','android']).map(platform=>storeLink(app,platform)).join('')}</div>
     <button class="details" type="button" onclick="openInfo('${app.key}')">${lang==='tr'?'Detayları Gör ↗':'View Details ↗'}</button>
    </div>
   </article>`;
@@ -1157,9 +1177,10 @@ function openInfo(key){
  document.getElementById('modalDescription').textContent=app[lang];
  document.getElementById('modalFeatures').innerHTML=app.features[lang].map(f=>`<li>${f}</li>`).join('');
 
+ const helpURL=url=>app.localizedHelp?`${url}?lang=${lang}`:url;
  document.getElementById('modalLinks').innerHTML=[
-  app.support?`<a class="store" href="${app.support}" target="_blank" rel="noopener noreferrer">${lang==='tr'?'Destek':'Support'} ↗</a>`:'',
-  app.privacy?`<a class="store" href="${app.privacy}" target="_blank" rel="noopener noreferrer">${lang==='tr'?'Gizlilik':'Privacy'} ↗</a>`:''
+  app.support?`<a class="store" href="${helpURL(app.support)}" target="_blank" rel="noopener noreferrer">${lang==='tr'?'Destek':'Support'} ↗</a>`:'',
+  app.privacy?`<a class="store" href="${helpURL(app.privacy)}" target="_blank" rel="noopener noreferrer">${lang==='tr'?'Gizlilik':'Privacy'} ↗</a>`:''
  ].join('');
 
  document.getElementById('modal').classList.add('open');
